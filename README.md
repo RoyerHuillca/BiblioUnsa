@@ -5,12 +5,17 @@ reportes de una biblioteca universitaria. Proyecto final de *Desarrollo de Softw
 El diseño sigue el diagrama UML del equipo (`docs/diagrama_uml.png`). Los datos se pueden guardar en un archivo, en copias de
 seguridad o en una **base de datos SQLite con JDBC**.
 
+Más información: [página de presentación](docs/index.html) · [manual de usuario](docs/manual_usuario.md) · [diagrama de arquitectura](docs/diagrama_arquitectura.png)
+
+## Página de presentación
+`docs/index.html` (con `docs/estilo.css`) es una página web que presenta el proyecto: funciones, capturas, arquitectura y cómo ejecutarlo. Se abre con doble clic en el navegador. Para publicarla en GitHub: *Settings → Pages → Branch: main, carpeta /docs*. Es solo documentación: el programa sigue siendo 100 % Java.
+
 ## Requisitos
 - JDK 17 o superior (probado con JDK 21). Debe responder `javac -version`.
 - Para la base de datos: el driver `sqlite-jdbc-3.36.0.3.jar` en la carpeta `lib` (ver `lib/LEEME.txt`). Sin el jar el programa funciona igual y solo las opciones de base de datos avisan que falta el driver.
 
 ## Cómo compilar y ejecutar
-Ejecutar los comandos en la carpeta raíz del proyecto (la que contiene `biblioteca`, `datos`, `lib` y `test`).
+Ejecutar los comandos en la carpeta raíz del proyecto (la que contiene `biblioteca`, `datos`, `lib` y `docs`).
 
 **PowerShell (Windows)**
 ```powershell
@@ -45,6 +50,7 @@ Ventana con cuatro pestañas:
 4. **Reportes**: libros más prestados, usuarios con deuda y préstamos vencidos; exportar a `.txt`.
 
 ## Pruebas (no abren ventanas)
+Las pruebas están dentro de los paquetes `biblioteca.pruebas` y `biblioteca.vista`.
 ```bash
 ./probar.sh
 ```
@@ -52,13 +58,12 @@ Ejecuta: lógica de negocio (41), conversión a tablas (16), interfaz gráfica (
 
 **PowerShell (Windows)**, después de compilar:
 ```powershell
-mkdir out-test -Force
-javac -encoding UTF-8 -cp "out;lib/sqlite-jdbc-3.36.0.3.jar" -d out-test test\Comparador.java test\PruebasLogica.java test\PruebasMapeo.java test\PruebasBaseDatos.java test\biblioteca\vista\PruebasVista.java
-java "-Dstdout.encoding=UTF-8" -cp "out;out-test" PruebasLogica
-java "-Dstdout.encoding=UTF-8" -cp "out;out-test" PruebasMapeo
-java "-Djava.awt.headless=true" "-Dstdout.encoding=UTF-8" -cp "out;out-test" biblioteca.vista.PruebasVista
-java "-Dstdout.encoding=UTF-8" -cp "out;out-test;lib/sqlite-jdbc-3.36.0.3.jar" PruebasBaseDatos
+java "-Dstdout.encoding=UTF-8" -cp out biblioteca.pruebas.PruebasLogica
+java "-Dstdout.encoding=UTF-8" -cp out biblioteca.pruebas.PruebasMapeo
+java "-Djava.awt.headless=true" "-Dstdout.encoding=UTF-8" -cp out biblioteca.vista.PruebasVista
+java "-Dstdout.encoding=UTF-8" -cp "out;lib/sqlite-jdbc-3.36.0.3.jar" biblioteca.pruebas.PruebasBaseDatos
 ```
+En VS Code también se puede abrir cada clase de prueba y pulsar *Run* sobre `main`.
 `PruebasBaseDatos` guarda y carga una base de datos real; sin el jar dice "PRUEBA OMITIDA".
 
 ## Reglas de negocio
@@ -79,10 +84,11 @@ biblioteca/
                  Prestamo, Multa, Reserva, EstadoPrestamo, EstadoReserva
   servicio/      Biblioteca, Reporte, Exportable, BibliotecaException, DatosEjemplo
   persistencia/  BaseDatos, Sql, Mapeo (JDBC/SQLite) y Respaldo (copias de seguridad por serialización)
-  vista/         AppGrafica, VentanaPrincipal, BarraMenu, AccionesBD, paneles, formularios, diálogos, Mensajes
+  vista/         AppGrafica, VentanaPrincipal, BarraMenu, AccionesBD, paneles, formularios, diálogos, Mensajes,
+                 y las pruebas de la interfaz (PruebasVista) y programas que dibujan capturas
+  pruebas/       PruebasLogica, PruebasMapeo, PruebasBaseDatos, Comparador
 lib/             driver sqlite-jdbc (el .jar se descarga aparte)
-test/            PruebasLogica, PruebasMapeo, PruebasBaseDatos, Comparador, ValidarConSqlite (+ validar_sqlite.py),
-                 biblioteca/vista/PruebasVista y programas que generan las capturas
+datos/           archivos de datos del programa (no se suben a GitHub)
 docs/            diagramas UML y capturas
 ```
 

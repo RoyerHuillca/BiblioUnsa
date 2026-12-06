@@ -113,6 +113,6 @@ public class PruebasLogica {
         new File("datos/prueba.dat").delete();
 
         System.out.println("\nResultado: " + ok + " correctas, " + fallos + " fallos");
-        System.exit(fallos == 0 ? 0 : 1);
+        System.exit(fallos == 0 ? 0 : 1);  
     }
 }
