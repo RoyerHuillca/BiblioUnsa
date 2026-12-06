@@ -24,6 +24,7 @@ final class Util {
         t.setFillsViewportHeight(true);
         t.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         t.setAutoCreateRowSorter(true);
+        Tema.estilizar(t);
         return t;
     }
 

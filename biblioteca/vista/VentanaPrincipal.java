@@ -24,12 +24,16 @@ public class VentanaPrincipal extends JFrame {
         sesion.ventana = this;
         sesion.refrescar = this::actualizarTodo;
 
-        agregar("Materiales", new PanelMateriales(sesion));
-        agregar("Usuarios", new PanelUsuarios(sesion));
-        agregar("Préstamos y reservas", new PanelPrestamos(sesion));
-        agregar("Reportes", new PanelReportes(sesion));
+        agregar("Inicio", new PanelInicio(sesion), null);
+        agregar("Materiales", new PanelMateriales(sesion), "Catálogo de libros, tesis y revistas");
+        agregar("Usuarios", new PanelUsuarios(sesion), "Estudiantes, docentes y administrativos, con su límite, plazo y deuda");
+        agregar("Préstamos y reservas", new PanelPrestamos(sesion), "Registro de préstamos, devoluciones y reservas");
+        agregar("Reportes", new PanelReportes(sesion), "Materiales más prestados, usuarios con deuda y préstamos vencidos");
 
-        estado.setBorder(BorderFactory.createEmptyBorder(3, 8, 3, 8));
+        estado.setBorder(BorderFactory.createEmptyBorder(5, 8, 5, 8));
+        estado.setOpaque(true);
+        estado.setBackground(Tema.ROJO_OSCURO);
+        estado.setForeground(Color.WHITE);
         setJMenuBar(new BarraMenu(sesion, this, this::salir));
         add(pestanas, BorderLayout.CENTER);
         add(estado, BorderLayout.SOUTH);
@@ -43,8 +47,14 @@ public class VentanaPrincipal extends JFrame {
         setLocationRelativeTo(null);
     }
 
-    private void agregar(String titulo, JPanel panel) {
-        pestanas.addTab(titulo, panel);
+    private void agregar(String titulo, JPanel panel, String detalle) {
+        if (detalle == null) pestanas.addTab(titulo, panel);
+        else {
+            JPanel envoltura = new JPanel(new BorderLayout());
+            envoltura.add(Tema.cabecera(titulo, detalle), BorderLayout.NORTH);
+            envoltura.add(panel, BorderLayout.CENTER);
+            pestanas.addTab(titulo, envoltura);
+        }
         paneles.add((Actualizable) panel);
     }
 

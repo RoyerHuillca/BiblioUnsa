@@ -37,6 +37,7 @@ public class PanelReportes extends JPanel implements Actualizable {
         p.setBorder(BorderFactory.createTitledBorder(titulo));
         JTable t = Util.tabla(modelo);
         t.setAutoCreateRowSorter(false);
+        t.setRowHeight(24);
         p.add(new JScrollPane(t), BorderLayout.CENTER);
         return p;
     }

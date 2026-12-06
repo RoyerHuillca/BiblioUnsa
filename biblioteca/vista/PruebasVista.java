@@ -56,7 +56,8 @@ public class PruebasVista {
         PanelUsuarios pu = new PanelUsuarios(sesion);
         PanelPrestamos pp = new PanelPrestamos(sesion);
         PanelReportes pr = new PanelReportes(sesion);
-        sesion.refrescar = () -> { pm.actualizar(); pu.actualizar(); pp.actualizar(); pr.actualizar(); };
+        PanelInicio pi = new PanelInicio(sesion);
+        sesion.refrescar = () -> { pm.actualizar(); pu.actualizar(); pp.actualizar(); pr.actualizar(); pi.actualizar(); };
         Biblioteca b = sesion.biblioteca;
 
         System.out.println("Pestaña Materiales");
@@ -174,6 +175,13 @@ public class PruebasVista {
         pr.exportarA(txt);
         verificar("exporta el reporte a .txt", txt.exists() && txt.length() > 0 && salida.ultimoInfo().contains("exportado"));
         txt.delete();
+
+        System.out.println("Pestaña Inicio (HTML + CSS)");
+        String html = pi.construirHtml();
+        verificar("el resumen HTML muestra el nombre de la biblioteca", html.contains(PanelInicio.esc(b.getNombre())));
+        verificar("el resumen HTML lista al usuario con deuda", html.contains("Usuario con deuda"));
+        verificar("el texto con símbolos se escapa", PanelInicio.esc("A&B <i>").equals("A&amp;B &lt;i&gt;"));
+        verificar("el panel carga el HTML en el JEditorPane", pi.vista.getDocument().getLength() > 50);
 
         System.out.println("Base de datos (menú Archivo)");
         Biblioteca antes = sesion.biblioteca;
